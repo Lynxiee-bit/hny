@@ -1,0 +1,124 @@
+/* ===== KULAY (dito magpalit) ===== */
+:root {
+  --black: #0d0a14;
+  --purple: #8b4fd9;
+  --lilac: #c9a7ff;
+  --white: #f8f5ff;
+  --gold: #e8c268;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  color: var(--white);
+  background: radial-gradient(circle at top, #35195c, var(--black) 65%) fixed, var(--black);
+  padding: 145px 16px 40px;
+  line-height: 1.7;
+}
+
+/* nakatago pero gumagana pa rin sa keyboard */
+.switch { position: fixed; opacity: 0; pointer-events: none; }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  display: flex; justify-content: center; gap: 6px;
+  padding: 12px 8px;
+  background: rgba(13, 10, 20, .92);
+  border-bottom: 1px solid rgba(201, 167, 255, .25);
+}
+nav label {
+  cursor: pointer; padding: 6px 14px; border-radius: 30px;
+  font-size: .85rem; border: 1px solid transparent; transition: .3s;
+}
+nav label:hover { border-color: var(--lilac); }
+
+/* ===== PAGE SWITCHING ===== */
+.page { display: none; max-width: 720px; margin: 0 auto; text-align: center; animation: fade .7s ease; }
+
+#p-home:checked ~ main .home,
+#p-letter:checked ~ main .letter { display: block; }
+
+#p-home:checked ~ nav label[for="p-home"],
+#p-letter:checked ~ nav label[for="p-letter"] { background: var(--purple); }
+
+#p-home:focus-visible ~ nav label[for="p-home"],
+#p-letter:focus-visible ~ nav label[for="p-letter"] { outline: 2px solid var(--gold); }
+
+@keyframes fade { from { opacity: 0; transform: translateY(16px); } }
+
+h1, h2 { font-family: 'Dancing Script', cursive; line-height: 1.2; }
+h1 { font-size: clamp(2.8rem, 12vw, 5rem); color: var(--gold); margin: 8px 0 20px; overflow-wrap: anywhere; }
+h2 { font-size: clamp(2.2rem, 9vw, 3.2rem); color: var(--lilac); margin-bottom: 20px; }
+
+/* ===== HOME ===== */
+.home { padding-top: 4vh; }
+.heart { font-size: 4rem; color: var(--purple); text-shadow: 0 0 30px var(--purple); animation: beat 1.4s infinite; }
+@keyframes beat { 15% { transform: scale(1.2); } 30% { transform: scale(1); } }
+.small { letter-spacing: 1px; font-weight: 300; }
+.intro { max-width: 480px; margin: 0 auto 28px; font-weight: 300; }
+
+.btn {
+  display: inline-block; cursor: pointer; padding: 12px 26px; border-radius: 40px;
+  background: linear-gradient(135deg, var(--purple), #5b2a9d); color: var(--white);
+  box-shadow: 0 6px 24px rgba(139, 79, 217, .45); transition: transform .25s;
+}
+.btn:hover { transform: translateY(-3px); }
+
+/* ===== LETTER ===== */
+.envelope { display: flex; flex-direction: column; align-items: center; gap: 14px; cursor: pointer; }
+.panda { width: min(80%, 280px); height: auto; animation: bob 2.5s ease-in-out infinite; }
+.envelope:hover .panda { filter: drop-shadow(0 0 18px var(--purple)); }
+@keyframes bob { 50% { transform: translateY(-10px); } }
+.tap { font-size: .9rem; color: var(--lilac); }
+
+.paper {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  font-size: 1.25rem;
+  display: none; text-align: left; color: #2b2035; background-color: #fdf9ef;
+  padding: 36px clamp(20px, 6vw, 48px); border-radius: 6px;
+  border: 1px solid #cdb98f;
+  outline: 2px solid #cdb98f;
+  outline-offset: -12px;
+  box-shadow: inset 0 0 40px rgba(160, 120, 60, .18), 0 20px 50px #0009;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  text-align: justify;
+}
+.paper p:not(.greet) {
+  margin-bottom: 1em;
+  text-indent: 2em;
+}
+.date { text-align: right; }
+.greet { font-weight: 700; }
+.sign { text-align: right; }
+.close { font-family: 'Poppins', sans-serif; font-size: .85rem; line-height: 1.5; }
+
+#open-letter:checked ~ .envelope { display: none; }
+#open-letter:checked ~ .paper { display: block; animation: unfold .8s ease; }
+#open-letter:focus-visible ~ .envelope { outline: 3px solid var(--gold); }
+@keyframes unfold { from { opacity: 0; transform: translateY(60px) scale(.9); } }
+
+/* ===== MUSIC PLAYER ===== */
+.player {
+  position: fixed; top: 62px; left: 0; right: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 10px 12px; background: rgba(13, 10, 20, .95);
+  border-bottom: 1px solid rgba(201, 167, 255, .25);
+}
+.player span { font-size: .8rem; color: var(--gold); white-space: nowrap; }
+.player audio { width: min(100%, 320px); height: 36px; }
+
+/* ===== MALIIT NA PHONE ===== */
+@media (max-width: 420px) {
+  nav { gap: 2px; }
+  nav label { font-size: .75rem; padding: 6px 9px; }
+  .player { top: 59px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
